@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --color-rpm-accent: #B0BEC5;
+  --color-rpm-navy: #0B1929;
+  --color-rpm-navy-light: #0F2640;
+  --color-rpm-steel: #1A3652;
+  --color-rpm-chrome: #E2E8F0;
+  --color-rpm-silver: #94A3B8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background-color: #0B1929;
+  color: #E2E8F0;
+}
+
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+
+.font-dm-sans {
+  font-family: var(--font-dm-sans);
+}
+.chat-container {
+  width: 100%;
+  max-width: 700px;
+  height: 80vh;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.chat-header {
+  background: #111827;
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* BODY */
+.chat-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #0b1220;
+}
+
+/* MENSAJES */
+.usuario {
+  align-self: flex-end;
+  background: #2563eb;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  max-width: 70%;
+  font-size: 14px;
+  word-wrap: break-word;
+}
+
+.bot {
+  align-self: flex-start;
+  background: #1f2937;
+  color: #e5e7eb;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  max-width: 70%;
+  font-size: 14px;
+  word-wrap: break-word;
+}
+
+/* FOOTER */
+.chat-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #111827;
+  border-top: 1px solid #1f2937;
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #0b1220;
+  color: white;
+  font-size: 14px;
+}
+
+.chat-footer input::placeholder {
+  color: #6b7280;
+}
+
+.chat-footer button {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.chat-footer button:hover {
+  background: #1d4ed8;
+}
