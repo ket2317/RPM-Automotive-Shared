@@ -12,41 +12,39 @@ CORS(app)
 client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
-historial = [
-    {
-        "role": "system",
-        "content": "You are a friendly fron RPM AUTOMOTIVE and helpful auto shop assistant preparing price quotes; keep your answers brief."
-"Here is the price list to use:"
-"Tune-up: $600."
-    }
-]
+
+SYSTEM_PROMPT = (
+    "You are a friendly assistant for RPM Automotive. Help customers with "
+    "auto repair questions, scheduling, and simple price quote guidance. "
+    "Keep answers brief, helpful, and professional. "
+    "Price list: Tune-up: $600."
+)
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return jsonify({"status": "ok", "service": "RPM Automotive ChatBot"})
 
 @app.route("/chat", methods=["POST"])
 def chat():
     mensaje = request.json["mensaje"]
 
-    historial.append({
-        "role": "user",
-        "content": mensaje
-    })
-
     respuesta = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
-        messages=historial
+        messages=[
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT,
+            },
+            {
+                "role": "user",
+                "content": mensaje,
+            },
+        ]
     )
 
     texto = respuesta.choices[0].message.content
 
-    historial.append({
-        "role": "assistant",
-        "content": texto
-    })
-
     return jsonify({"respuesta": texto})
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=int(os.getenv("PORT", "5050")))
