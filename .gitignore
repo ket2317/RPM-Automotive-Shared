@@ -16,3 +16,5 @@ credentials.json
 *.key
 .credentials
 backend/.env
+memory/test_credentials.md
+!backend/.env.example
